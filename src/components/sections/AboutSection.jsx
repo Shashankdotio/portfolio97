@@ -1,9 +1,9 @@
 import { Reveal } from "../common/Reveal";
+import { PolaroidStack } from "../common/PolaroidStack";
 import {
   aboutSection,
   aboutContainer,
   aboutLayout,
-  aboutImage,
   sectionTitle,
   bodyText,
 } from "../../styles/styles";
@@ -14,7 +14,7 @@ export function AboutSection() {
       <div style={aboutContainer}>
         <Reveal>
           <div style={aboutLayout}>
-            <img src="me.png" alt="Portrait" style={aboutImage} />
+            <PolaroidStack />
             <div>
               <h2 style={sectionTitle}>About me</h2>
               <p style={bodyText}>

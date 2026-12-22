@@ -12,3 +12,101 @@ body {
     -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui,
     sans-serif;
 }
+
+.polaroid-stack-shell {
+  width: min(100%, 300px);
+  flex: 0 0 min(100%, 300px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.polaroid-stack {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1600 / 2548;
+  isolation: isolate;
+}
+
+.polaroid-card {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: default;
+  transform: rotate(calc((var(--stack-index) - 1) * 2.25deg))
+    translateY(calc(var(--stack-index) * 7px));
+  transform-origin: 50% 70%;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 600ms ease;
+  z-index: calc(3 - var(--stack-index));
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.2));
+  -webkit-tap-highlight-color: transparent;
+}
+
+.polaroid-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.polaroid-card--top {
+  cursor: pointer;
+  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.32));
+}
+
+.polaroid-card--top:hover {
+  transform: rotate(-1deg) translateY(-5px);
+}
+
+.polaroid-card--top:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.9);
+  outline-offset: 5px;
+}
+
+.polaroid-card--flipping {
+  transform: translate(52%, -5%) rotate(13deg) scale(0.98);
+  filter: drop-shadow(14px 20px 20px rgba(0, 0, 0, 0.26));
+}
+
+.polaroid-card--top.polaroid-card--flipping {
+  transform: translate(52%, -5%) rotate(13deg) scale(0.98);
+}
+
+.polaroid-stack-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.polaroid-stack-arrow {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  transform: translateY(1px) rotate(45deg);
+}
+
+@media (max-width: 899px) {
+  .polaroid-stack-shell {
+    width: min(72vw, 280px);
+    flex-basis: min(72vw, 280px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .polaroid-card {
+    transition: none;
+  }
+}

@@ -68,6 +68,14 @@ export const sectionLoose = {
   background: "transparent",
 };
 
+export const experienceSection = {
+  padding: isMobile ? "18vh 8vw" : "15vh 6vw",
+  width: "100%",
+  maxWidth: "1400px",
+  margin: "0 auto",
+  background: "transparent",
+};
+
 /* ================= TILT PHOTO STYLES ================= */
 export const tiltWrapper = {
   width: "100%",
@@ -357,8 +365,8 @@ export const expandedModalMemory = {
 
 /* ================= EXPERIENCE STYLES ================= */
 export const currentExperienceGrid = {
-  width: isMobileLayout ? "100%" : "calc(100% + 12vw)",
-  maxWidth: "1280px",
+  width: "100%",
+  maxWidth: "1120px",
   margin: "4rem auto 2rem",
   display: "grid",
   gridTemplateColumns: isMobileLayout ? "1fr" : "repeat(2, minmax(0, 1fr))",
@@ -404,6 +412,9 @@ export const viewMoreButton = {
 };
 
 export const secondaryExperienceGrid = {
+  width: "100%",
+  maxWidth: "1120px",
+  margin: "0 auto",
   display: "grid",
   gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
   gap: "2rem",

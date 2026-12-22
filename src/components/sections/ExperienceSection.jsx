@@ -3,7 +3,6 @@ import { Reveal } from "../common/Reveal";
 import { HoverCard } from "../common/HoverCard";
 import { experienceData } from "../../constants/data";
 import {
-  sectionTight,
   sectionTitle,
   currentExperienceGrid,
   currentExperienceCard,
@@ -12,6 +11,7 @@ import {
   viewMoreButton,
   secondaryExperienceGrid,
   secondaryExperienceCard,
+  experienceSection,
 } from "../../styles/styles";
 
 function CurrentExperienceItem({ exp, delay }) {
@@ -61,7 +61,7 @@ export function ExperienceSection() {
   const [showMore, setShowMore] = useState(false);
 
   return (
-    <section style={sectionTight}>
+    <section style={experienceSection}>
       <Reveal>
         <h2 style={sectionTitle}>Work Journey</h2>
       </Reveal>
